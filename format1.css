@@ -1598,6 +1598,23 @@ body.dark-mode .theme-toggle .moon { display: none; }
     background: #0b0b0e;
 }
 
+/* Same reasoning as .slide-sheet, plus the box takes the sheet's own
+   proportions so nothing is letterboxed. White in both themes, because a
+   drawing inverted to suit dark mode is a drawing nobody can read. */
+.dd-media.is-sheet {
+    aspect-ratio: 1774 / 1252;
+    background: #fff;
+}
+
+.dd-media.is-sheet img { object-fit: contain; }
+
+.dd-media.is-sheet a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+}
+
 /* ==========================================================================
    Media carousel (project pages)
    ========================================================================== */
@@ -1621,6 +1638,13 @@ body.dark-mode .theme-toggle .moon { display: none; }
 }
 
 .carousel-slide.active { display: block; }
+
+/* A dimensioned sheet has to be shown whole. A cover crop eats the border
+   zones and the title block, which is most of what a drawing is for. */
+.carousel-slide.slide-sheet {
+    object-fit: contain;
+    background: #fff;
+}
 
 /* Mixed portrait/landscape sets (site photos + drawing sheets) lose too much
    to a cover crop, so this variant shows the whole frame instead. */
