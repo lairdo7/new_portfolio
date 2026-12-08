@@ -199,6 +199,6 @@ module.exports = {
     ["Email", "lairdscabar@gmail.com", "mailto:lairdscabar@gmail.com"],
     ["GitHub", "github.com/lairdo7", "https://github.com/lairdo7"],
     ["LinkedIn", "linkedin.com/in/lairdscabar", "https://linkedin.com/in/lairdscabar"],
-    ["Resume", SITE + "/assets/Laird-Scabar-Resume.pdf", SITE + "/assets/Laird-Scabar-Resume.pdf"],
+    ["Resume", SITE + "/assets/Laird-Scabar-Resume.pdf?v=61b5978e", SITE + "/assets/Laird-Scabar-Resume.pdf?v=61b5978e"],
   ],
 };
