@@ -4,8 +4,12 @@
     {
       "name": "portfolio",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "9109"],
-      "port": 9109
+      "runtimeArgs": [
+        "C:\\Users\\laird\\OneDrive\\Desktop\\Current Website\\.claude\\serve.py",
+        "9168",
+        "C:\\Users\\laird\\OneDrive\\Desktop\\Current Website"
+      ],
+      "port": 9168
     }
   ]
 }

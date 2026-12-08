@@ -1,0 +1,40 @@
+{
+  "name": "lairdscabar",
+  "version": "1.0.0",
+  "description": "Laird Scabar's portfolio, in your terminal. Run: npx lairdscabar",
+  "bin": {
+    "lairdscabar": "index.js"
+  },
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "data.js",
+    "README.md"
+  ],
+  "keywords": [
+    "portfolio",
+    "resume",
+    "cv",
+    "cli",
+    "tui",
+    "terminal",
+    "npx",
+    "mechanical-engineering",
+    "mechatronics"
+  ],
+  "author": "Laird Scabar",
+  "license": "MIT",
+  "homepage": "https://lairdscabar.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lairdo7/new_portfolio.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/lairdo7/new_portfolio/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "preferGlobal": true
+}

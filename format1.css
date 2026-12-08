@@ -11,8 +11,8 @@
     --line-strong: #d0d0d0;
 
     --text: #0b0b0c;
-    --muted: #6e6e73;
-    --faint: #98989d;
+    --muted: #58585f;   /* 6.30:1 on white */
+    --faint: #68686e;   /* 4.94:1 on white */
 
     --accent: #0b0b0c;
     --accent-soft: rgba(0, 0, 0, 0.05);
@@ -24,9 +24,19 @@
     --radius-pill: 999px;
     --radius-btn: 8px;
 
+    /* Stacking order, named so nothing has to guess a bigger number. */
+    --z-nav-panel: 30;
+    --z-sticky: 40;
+    --z-overlay: 60;
+
     --shadow-sm: none;
     --shadow: none;
     --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.22);
+
+    --dot-rgb: 11 11 12;
+    --dot-a: 0.105;
+    --dot-a-lit: 0.3;
+
 
     --shell-w: min(1180px, 100% - 64px);
     --gap-section: clamp(64px, 8vw, 112px);
@@ -45,8 +55,8 @@ body.dark-mode {
     --line-strong: #3a3a3e;
 
     --text: #f5f5f7;
-    --muted: #a1a1a6;
-    --faint: #6e6e73;
+    --muted: #b4b4ba;   /* 8.24:1 on surface */
+    --faint: #94949b;   /* 5.64:1 on surface */
 
     --accent: #ffffff;
     --accent-soft: rgba(255, 255, 255, 0.08);
@@ -55,6 +65,11 @@ body.dark-mode {
     --shadow-sm: none;
     --shadow: none;
     --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.6);
+
+    --dot-rgb: 255 255 255;
+    --dot-a: 0.13;
+    --dot-a-lit: 0.34;
+
 
     color-scheme: dark;
 }
@@ -79,9 +94,52 @@ body {
     overflow-x: hidden;
 }
 
+/* --------------------------------------------------------------------------
+   Page backdrop
+   A faint dot field behind everything. Fixed, so it stays put while the page
+   scrolls, and masked so it fades out toward the bottom of the viewport
+   instead of tiling flat edge to edge. Cards are opaque, so what you see is
+   the dots in the gaps between them.
+
+   html sets no background, so body's --bg paints the canvas and this
+   pseudo-element at z-index -1 lands above it and below every real element.
+   -------------------------------------------------------------------------- */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgb(var(--dot-rgb) / var(--dot-a)) 1.2px, transparent 1.2px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(135% 105% at 50% -5%, #000 32%, transparent 88%);
+    mask-image: radial-gradient(135% 105% at 50% -5%, #000 32%, transparent 88%);
+}
+
+/* The same field, drawn dot by dot so the cursor can shove them aside and
+   darken them. script.js adds it, and only once it has drawn a frame, so a
+   failure anywhere above leaves the plain CSS field standing. */
+
+.dot-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(135% 105% at 50% -5%, #000 32%, transparent 88%);
+    mask-image: radial-gradient(135% 105% at 50% -5%, #000 32%, transparent 88%);
+}
+
+/* Two copies of the field would just read as a denser field. */
+html.dots-live body::before { display: none; }
+
 img { max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
+
+h1, h2, h3 {
+    text-wrap: balance;
+}
 
 h1, h2, h3, h4 {
     font-weight: 700;
@@ -106,7 +164,7 @@ h1, h2, h3, h4 {
 .topbar {
     position: sticky;
     top: 0;
-    z-index: 400;
+    z-index: var(--z-sticky);
     background: color-mix(in srgb, var(--bg) 86%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -359,7 +417,7 @@ body.dark-mode .theme-toggle .moon { display: none; }
 
 .hero h1 {
     font-size: clamp(40px, 5.6vw, 66px);
-    letter-spacing: -0.05em;
+    letter-spacing: -0.04em;
     line-height: 1.02;
     margin-bottom: 22px;
     min-height: 1.05em;
@@ -990,6 +1048,28 @@ body.dark-mode .theme-toggle .moon { display: none; }
 
 .other-exp-list { margin-top: 16px; }
 
+/* --------------------------------------------------------------------------
+   Formula Electric team band
+   -------------------------------------------------------------------------- */
+
+.team-band {
+    margin-top: var(--gap-section);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface);
+}
+
+/* The figure draws the frame, so the tile inside gives up its own. */
+.team-band .photo {
+    border: 0;
+    border-radius: 0;
+    /* The source is 4:3 with a lot of sky above and empty pavement below. A
+       2:1 window on the middle holds every face and the whole car. */
+    aspect-ratio: 2 / 1;
+}
+
+
 .other-exp[open] .other-exp-list {
     animation: otherExpIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1407,7 +1487,7 @@ body.dark-mode .theme-toggle .moon { display: none; }
 
 .dd-head h2 {
     font-size: clamp(28px, 3.4vw, 42px);
-    letter-spacing: -0.05em;
+    letter-spacing: -0.04em;
     line-height: 1;
 }
 
@@ -1460,7 +1540,7 @@ body.dark-mode .theme-toggle .moon { display: none; }
     line-height: 1.15;
 }
 
-.step-index { flex: 0 0 auto; color: var(--accent); letter-spacing: -0.06em; }
+.step-index { flex: 0 0 auto; color: var(--accent); letter-spacing: -0.04em; }
 
 .dd-copy p {
     color: var(--muted);
@@ -1500,11 +1580,22 @@ body.dark-mode .theme-toggle .moon { display: none; }
     aspect-ratio: 4 / 3;
 }
 
-.dd-media img {
+/* Footage shot upright on a phone: a landscape box would be mostly letterbox
+   or mostly cropped away, so the box turns to match the frame. */
+.dd-media.is-portrait {
+    aspect-ratio: 3 / 4;
+}
+
+.dd-media img,
+.dd-media video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+.dd-media video {
+    background: #0b0b0e;
 }
 
 /* ==========================================================================
@@ -1650,7 +1741,7 @@ body.dark-mode .theme-toggle .moon { display: none; }
 
 .page-head h1 {
     font-size: clamp(38px, 5.2vw, 62px);
-    letter-spacing: -0.05em;
+    letter-spacing: -0.04em;
     line-height: 1.02;
     max-width: 17ch;
 }
@@ -1767,6 +1858,7 @@ body.dark-mode .theme-toggle .moon { display: none; }
 /* Same idea per-photo: for shots where the subject sits high in the frame, a
    centred crop cuts the top off. --crop-y tunes how far up the window sits. */
 .photo img.crop-top,
+.dd-media img.crop-top,
 .carousel-slide.crop-top { object-position: center var(--crop-y, 22%); }
 
 .photo {
@@ -1974,7 +2066,7 @@ body.dark-mode .theme-toggle .moon { display: none; }
 .lightbox {
     position: fixed;
     inset: 0;
-    z-index: 9000;
+    z-index: var(--z-overlay);
     display: none;
     align-items: center;
     justify-content: center;
@@ -2029,7 +2121,7 @@ body.dark-mode .theme-toggle .moon { display: none; }
    Reveal
    ========================================================================== */
 
-html.js .reveal {
+html.reveal-armed .reveal {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2037,7 +2129,7 @@ html.js .reveal {
     transition-delay: var(--reveal-delay, 0s);
 }
 
-html.js .reveal.is-visible { opacity: 1; transform: none; }
+html.reveal-armed .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ==========================================================================
    Responsive
@@ -2068,6 +2160,9 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
         --topbar-h: 60px;
     }
 
+    .team-band .photo { aspect-ratio: 4 / 3; }
+
+
     .nav-toggle {
         display: grid;
         margin-left: auto;
@@ -2085,7 +2180,7 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
         border-bottom: 1px solid var(--line);
         opacity: 0;
         pointer-events: none;
-        z-index: 399;
+        z-index: var(--z-nav-panel);
     }
 
     .topnav.is-open { opacity: 1; pointer-events: auto; }
@@ -2116,6 +2211,10 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
         grid-template-columns: 1fr;
     }
 
+    .dd-media.is-portrait {
+        max-width: 20rem;
+    }
+
     .facts-bar { gap: 14px 24px; }
 
     .proj-meta { gap: 14px 24px; }
@@ -2141,7 +2240,7 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
         transition-duration: 0.01ms !important;
     }
 
-    html.js .reveal { opacity: 1; transform: none; }
+    html.reveal-armed .reveal { opacity: 1; transform: none; }
 }
 
 /* ==========================================================================
