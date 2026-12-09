@@ -23,7 +23,10 @@ module.exports = {
     degree: "B.A.Sc. Mechanical Engineering",
     detail: "Mechatronics specialization",
     school: "University of British Columbia",
+    grad: "Expected graduation 2029",
   },
+
+  seeking: "Seeking a 4, 8 or 12 month internship or co-op starting May 2027",
 
   certs: [
     ["CSWP", "Certified SolidWorks Professional"],

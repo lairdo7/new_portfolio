@@ -175,6 +175,9 @@ function viewAbout(w) {
   out.push(paint("EDUCATION", BOLD));
   out.push(paint(D.education.degree, ACCENT));
   out.push(paint(D.education.detail + " · " + D.education.school, MUTED));
+  out.push(paint(D.education.grad, MUTED));
+  out.push("");
+  out.push(paint(D.seeking, ACCENT));
   out.push("");
   out.push(paint("CERTIFICATIONS", BOLD));
   for (const [short, long] of D.certs) {
@@ -479,6 +482,9 @@ function printStatic() {
   say(paint("EDUCATION", BOLD));
   say(D.education.degree);
   say(paint(D.education.detail + " · " + D.education.school, MUTED));
+  say(paint(D.education.grad, MUTED));
+  say("");
+  say(paint(D.seeking, ACCENT));
   say("");
 
   say(paint("EXPERIENCE", BOLD));

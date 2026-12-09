@@ -433,6 +433,47 @@ body.dark-mode .theme-toggle .moon { display: none; }
 .hero-intro strong { color: var(--text); font-weight: 600; }
 .hero-intro + .hero-intro { margin-top: 14px; }
 
+/* Reads as part of the intro copy, one weight up, so it carries without
+   turning into a banner. The dot is nudged onto the first line's centre
+   rather than the block's, so it stays put when the line wraps. */
+.hero-avail {
+    display: flex;
+    gap: 10px;
+    /* Wider than the intro copy only so "May 2027" doesn't orphan onto a
+       line of its own. It still wraps on narrow screens. */
+    max-width: 56ch;
+    margin-top: 16px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.75;
+    letter-spacing: -0.01em;
+}
+
+.avail-dot {
+    position: relative;
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-top: calc(0.875em - 4.5px);
+    border-radius: 50%;
+    background: #16a34a;
+}
+
+.avail-dot::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid #16a34a;
+    opacity: 0.35;
+}
+
+body.dark-mode .avail-dot,
+html.pre-dark body .avail-dot { background: #34d399; }
+body.dark-mode .avail-dot::after,
+html.pre-dark body .avail-dot::after { border-color: #34d399; }
+
 .hero-actions {
     display: flex;
     gap: 12px;
@@ -911,6 +952,13 @@ body.dark-mode .theme-toggle .moon { display: none; }
 
 .edu-school a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .edu-school a:hover { text-decoration-color: var(--accent); }
+
+.edu-grad {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
 
 
 
